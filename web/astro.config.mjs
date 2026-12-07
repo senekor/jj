@@ -14,7 +14,7 @@ const isPrerelease = process.env.JJ_DOCS_PRERELEASE === 'true';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://docs.jj-vcs.dev',
+	site: 'https://senekor.github.io',
 	markdown: {
 		remarkPlugins: [
 			remarkGfm,
