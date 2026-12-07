@@ -35,9 +35,11 @@ git_add_site() {
 if test "$version" = "prerelease" ; then
     build_site "$version"
 
-    git stash # changelog, usually modified by `uv run changelog ...`
+    # The changelog is usually dirty from running `uv run changelog ...`
+    # We don't need these changes anymore, now that the site is built.
+    git restore CHANGELOG.md
+
     git checkout gh-pages
-    git stash pop || true ; git add CHANGELOG.md
     git_add_site "$version"
 
     commit_msg="Deploy prerelease docs for $commit_hash"
@@ -48,9 +50,11 @@ else
     # point to the explicit version site.
     build_site "latest"
 
-    git stash # changelog, usually modified by `uv run changelog ...`
+    # The changelog is usually dirty from running `uv run changelog ...`
+    # We don't need these changes anymore, now that the site is built.
+    git restore CHANGELOG.md
+
     git checkout gh-pages
-    git stash pop || true ; git add CHANGELOG.md
     git_add_site "$version"
     git_add_site "latest"
 
