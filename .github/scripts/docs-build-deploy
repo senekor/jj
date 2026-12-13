@@ -16,12 +16,12 @@ build_site() {
     site="${1:?missing site argument}"
 
     cd "$repo_root/web"
-    npm run build -- --base "/jj/$site/"
+    # --outDir: use $site-staging to avoid conflict with existing site
+    #   (e.g. "prerelease" or "latest") when checking out gh-pages
+    # --force: avoid possible surprises when building site twice and stale
+    #   cache messing with the second build
+    npm run build -- --base "/jj/$site/" --outDir "$repo_root/$site-staging" --force
     cd "$repo_root"
-
-    # move to $site-staging to avoid conflict with existing site
-    # (e.g. "prerelease" or "latest") when checking out gh-pages
-    mv web/dist "$site-staging"
 }
 
 git_add_site() {
